@@ -8,11 +8,11 @@ import argparse
 import sys
 from pathlib import Path
 
-from dora.log import fatal
 import torch as th
 
 from .api import Separator, save_audio, list_models
 
+from .log import fatal
 from .apply import BagOfModels
 from .htdemucs import HTDemucs
 from .pretrained import add_model_flags, ModelLoadingError

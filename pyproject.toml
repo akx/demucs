@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "demucs"
+dynamic = ["version"]
+description = "Music source separation in the waveform domain."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.8.0"
+authors = [
+    { name = "Alexandre Défossez", email = "defossez@fb.com" },
+]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "einops",
+    "julius>=0.2.3",
+    "omegaconf>=2.3.0",
+    "openunmix",
+    "pyyaml",
+    "torch>=1.8.1",
+    "torchaudio>=0.8,<2.9",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+dev = [
+    "flake8",
+    "hydra-colorlog>=1.1",
+    "hydra-core>=1.1",
+    "museval",
+    "mypy",
+    "soundfile>=0.10.3",
+    "submitit",
+    "treetable",
+]
+mp3 = [
+    "lameenc",
+]
+train = [
+    "dora-search",
+]
+
+[project.scripts]
+demucs = "demucs.separate:main"
+
+[project.urls]
+Homepage = "https://github.com/facebookresearch/demucs"
+
+[tool.hatch.version]
+path = "demucs/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/demucs",
+]

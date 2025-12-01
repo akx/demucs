@@ -7,7 +7,6 @@ import json
 import subprocess as sp
 from pathlib import Path
 
-import lameenc
 import julius
 import numpy as np
 from . import audio_legacy
@@ -199,6 +198,8 @@ def as_dtype_pcm(wav, dtype):
 
 def encode_mp3(wav, path, samplerate=44100, bitrate=320, quality=2, verbose=False):
     """Save given audio as mp3. This should work on all OSes."""
+
+    import lameenc
     C, T = wav.shape
     wav = i16_pcm(wav)
     encoder = lameenc.Encoder()

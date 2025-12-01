@@ -26,7 +26,7 @@ from . import audio_legacy
 import torch as th
 import torchaudio as ta
 
-from dora.log import fatal
+from .log import fatal
 from pathlib import Path
 from typing import Optional, Callable, Dict, Tuple, Union
 

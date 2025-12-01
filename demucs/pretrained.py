@@ -10,7 +10,7 @@ import logging
 from pathlib import Path
 import typing as tp
 
-from dora.log import fatal, bold
+from .log import fatal, bold
 
 from .hdemucs import HDemucs
 from .repo import RemoteRepo, LocalRepo, ModelOnlyRepo, BagOnlyRepo, AnyModelRepo, ModelLoadingError  # noqa

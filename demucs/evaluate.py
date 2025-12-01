@@ -12,7 +12,7 @@ be reported as `nsdr` for `new sdr`).
 from concurrent import futures
 import logging
 
-from dora.log import LogProgress
+from .log import LogProgress
 import numpy as np
 import musdb
 import museval
